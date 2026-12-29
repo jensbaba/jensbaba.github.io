@@ -22,14 +22,17 @@ img{display:block;flex:none;border-radius:11%}
 
 /* Trim text boxes to the letters: top at cap height, bottom at baseline (font: ascent 1.005, descent .295, caps .71).
    Natural line height (1.3) keeps browsers from rounding the baseline up a pixel. */
-h1,h2,.sub,.n,.t>*,header a,b{display:block;line-height:normal}
-:is(h1,h2,.sub,.n,.t>*,header a,b)::before,:is(h1,h2,.sub,.n,.t>*,header a,b)::after{content:"";display:table}
-:is(h1,h2,.sub,.n,.t>*,header a,b)::before{margin-bottom:calc((.355 - var(--lh,1.3)/2)*1em)}
-:is(h1,h2,.sub,.n,.t>*,header a,b)::after{margin-top:calc((.355 - var(--lh,1.3)/2)*1em)}
+h1,h2,.sub,.n,.t>*,header a span,b{display:block;line-height:normal}
+:is(h1,h2,.sub,.n,.t>*,header a span,b)::before,:is(h1,h2,.sub,.n,.t>*,header a span,b)::after{content:"";display:table}
+:is(h1,h2,.sub,.n,.t>*,header a span,b)::before{margin-bottom:calc((.355 - var(--lh,1.3)/2)*1em)}
+:is(h1,h2,.sub,.n,.t>*,header a span,b)::after{margin-top:calc((.355 - var(--lh,1.3)/2)*1em)}
 
 header{display:flex;justify-content:space-between;align-items:flex-end;padding:2rem var(--page) 0}
 h1{font-size:1.6875rem;font-weight:650}
-header a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
+/* The logo is centered on the word, the word shares its baseline with the site name. */
+header a{display:flex;align-items:center;gap:1rem;margin-block:-.43rem}
+header svg{width:1.75rem}
+header a:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
 
 .best,details{padding-inline:var(--page)}
 .best{display:grid;grid-template:var(--icon) 1fr/var(--left) 1fr;row-gap:var(--row);padding-top:2.8rem;padding-bottom:var(--row)}
@@ -83,6 +86,7 @@ details .t span:not(.p){text-wrap:balance}
   :root{--gap:1.25rem;--row:2rem;--icon:6rem}
   body{font-size:1rem}
   header{padding-top:1.5rem}
+  header a{gap:.625rem}
   .best .sub{font-size:1.25rem}
   .best li a{align-items:flex-start}
   .best .t{gap:.875rem}
