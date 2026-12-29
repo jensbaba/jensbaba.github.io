@@ -5,7 +5,7 @@
   --best:#35204a; --best-ink:#f5edfa;
   --bad:#57397a;  --bad-ink:#fff;
   --broken:#180d24; --broken-ink:#f0e6f7;
-  --play:#e3c6ff; --play-ink:#24103a;
+  --play:#e3c6ff; --play-ink:#24103a; --side:#a27fc4;
   --gap:1.5rem; --row:2.5rem; --icon:8.5rem; --small:5rem; --left:24rem;
   --page:max(1.5rem,calc((100vw - 75rem)/2));
 }
@@ -41,7 +41,8 @@ header a:hover{color:var(--play)}
 
 /* Section words: cap height equals the icon height. Negative margins put the letter stems on the margin line. */
 h2{font-size:calc(var(--cap)/.71);font-weight:700;font-stretch:75%;letter-spacing:-.02em;text-transform:uppercase;margin-left:-.037em;translate:0 .5px}
-.best h2{--cap:var(--icon)}
+/* Best is solid. The letters plus their thickness are exactly as tall as the icon. */
+.best h2{--cap:calc(var(--icon) - .5rem);text-shadow:0 .125rem var(--side),0 .25rem var(--side),0 .375rem var(--side),0 .5rem var(--side)}
 summary h2{--cap:3rem}
 .sub{font-weight:650;text-transform:uppercase;margin-left:-.055em}
 .best .sub{font-size:1.5rem}
@@ -56,7 +57,8 @@ strong{font-weight:650;margin-left:-.045em}
 .best img{width:var(--icon);height:var(--icon)}
 .best strong{font-size:3.5rem;letter-spacing:-.015em}
 .best .t span{font-size:1.375rem;margin-top:1.5rem}
-b{flex:none;padding:1.0625rem 2rem;border-radius:.375rem;background:var(--play);color:var(--play-ink);font-size:1.25rem;font-weight:650}
+b{flex:none;padding:1.0625rem 2rem;border-radius:.375rem;background:var(--play);color:var(--play-ink);font-size:1.25rem;font-weight:650;box-shadow:0 .25rem var(--side);translate:0 -.125rem}
+a:active b{box-shadow:none;translate:0 .125rem}
 .best a:hover b{background:var(--best-ink)}
 a:hover strong{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em}
 
@@ -73,7 +75,7 @@ details .t span{font-size:1.125rem;margin-top:1rem}
 
 @media(max-width:1080px){
   .best{display:block}
-  .best .sub{margin-top:var(--gap)}
+  .best .sub{margin-top:calc(var(--gap) + .5rem)}
   .best ul{margin-top:2.5rem}
   summary{grid-template-columns:1fr auto 1.5rem;column-gap:var(--gap)}
   details ul{padding-left:0}
@@ -90,3 +92,44 @@ details .t span{font-size:1.125rem;margin-top:1rem}
   summary h2{--cap:2.5rem}
   details ul{grid-template-columns:1fr;gap:1.5rem}
 }
+
+/* The words do what they say: Bad is set badly, Broken is broken. */
+i{font-style:normal;display:inline-block}
+.bad i{margin-left:-.05em;transform-origin:0 100%;transform:translateY(.03em) rotate(10deg)}
+.broken h2{position:relative}
+.broken i{clip-path:polygon(-5% -10%,44% -10%,39% 34%,45% 55%,40% 110%,-5% 110%)}
+.broken i+i{position:absolute;left:0;transform-origin:42% 50%;transform:translate(.07em,.04em) rotate(4deg);clip-path:polygon(44% -10%,105% -10%,105% 110%,40% 110%,45% 55%,39% 34%)}
+
+/* Point at a game and its icon does what the line says you shouldn't. */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  li a{position:relative}
+  a:hover img,a:focus-visible img{animation:.6s cubic-bezier(.3,.7,.3,1) forwards}
+  a:is(:hover,:focus-visible)::before{content:"";position:absolute;pointer-events:none}
+
+  /* miss: three shots, all next to the target */
+  .roundhouse:is(:hover,:focus-visible)::before{width:.7rem;height:.7rem;border-radius:50%;left:calc(var(--icon) + .4rem);top:.5rem;background:var(--broken);box-shadow:-9.9rem 3.1rem var(--broken),-1.2rem 8.6rem var(--broken);animation:shots .45s steps(1) forwards}
+  /* guess: no idea */
+  .geoflatter:is(:hover,:focus-visible) img{animation-name:shrug}
+  /* bite */
+  .bitten:is(:hover,:focus-visible) img{animation:none;mask:radial-gradient(circle 1.15rem at 100% 12%,#0000 98%,#000) intersect,radial-gradient(circle 1.25rem at 88% 27%,#0000 98%,#000) intersect,radial-gradient(circle 1.1rem at 103% 40%,#0000 98%,#000)}
+  /* surrender: white flag */
+  .wereldrijk:is(:hover,:focus-visible)::before{left:3.4rem;top:-1.3rem;width:1.7rem;height:1.1rem;background:#fff;box-shadow:-.85rem 0 0 -.42rem #0000;border-radius:.1rem;animation:flag .35s cubic-bezier(.2,.9,.3,1.2)}
+  .wereldrijk:is(:hover,:focus-visible) .t::before{content:"";position:absolute;left:3.25rem;top:-1.35rem;width:.18rem;height:2.9rem;background:#fff}
+  .beaststars:is(:hover,:focus-visible) img{animation-name:fall;transform-origin:0 100%}
+  .fix-de-het:is(:hover,:focus-visible) img{animation-name:mix}
+  .gekketijd:is(:hover,:focus-visible) img{animation-name:spin;animation-duration:1.4s}
+  .click-a-clock:is(:hover,:focus-visible) img{animation:tick 1.2s steps(1)}
+  .hitmem:is(:hover,:focus-visible) img{animation-name:run}
+  .topklim:is(:hover,:focus-visible) img{animation-name:slip}
+  .midstars:is(:hover,:focus-visible) img{animation-name:camp}
+}
+@keyframes shots{0%{clip-path:inset(-1rem)}33%{clip-path:inset(-1rem -1rem -5rem -12rem)}66%,to{clip-path:inset(-12rem)}}
+@keyframes shrug{25%{transform:rotate(-7deg)}65%{transform:rotate(7deg)}to{transform:none}}
+@keyframes flag{from{transform:translateY(1.5rem)}}
+@keyframes fall{35%{transform:rotate(-14deg)}to{transform:translate(-.2rem,.9rem) rotate(-24deg)}}
+@keyframes mix{to{transform:scaleX(-1)}}
+@keyframes spin{to{transform:rotate(720deg)}}
+@keyframes tick{0%{transform:rotate(6deg)}16%{transform:rotate(12deg)}32%{transform:rotate(18deg)}48%{transform:rotate(24deg)}64%{transform:rotate(30deg)}80%{transform:rotate(36deg)}}
+@keyframes run{30%{transform:translateX(-.5rem) skewX(6deg)}to{transform:translateX(.9rem) skewX(-9deg)}}
+@keyframes slip{30%{transform:rotate(9deg)}to{transform:translate(.35rem,.8rem) rotate(13deg)}}
+@keyframes camp{to{clip-path:inset(0 0 48% 0 round .5rem);transform:translateY(48%)}}
