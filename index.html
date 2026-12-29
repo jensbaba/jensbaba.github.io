@@ -22,17 +22,17 @@
   <p class="sub">Must play</p>
   <ul>
     <li><a class="roundhouse" href="roundhouse/">
-      <img src="icons/roundhouse.webp" width="136" height="136" alt="">
+      <span class="ic"><img src="icons/roundhouse.webp" width="136" height="136" alt=""><img class="shots" src="icons/roundhouse-shots.webp" width="136" height="136" alt=""></span>
       <span class="t"><strong>Roundhouse</strong><span>Don’t miss</span></span>
       <b>Play</b>
     </a></li>
     <li><a class="geoflatter" href="geoflatter/">
-      <img src="icons/geoflatter.webp" width="136" height="136" alt="">
+      <span class="ic"><img src="icons/geoflatter.webp" width="136" height="136" alt=""><img class="pin" src="icons/geoflatter-pin.webp" width="136" height="136" alt=""></span>
       <span class="t"><strong>Geoflatter</strong><span>Don’t guess</span></span>
       <b>Play</b>
     </a></li>
     <li><a class="bitten" href="bitten/">
-      <img src="icons/bitten.webp" width="136" height="136" alt="">
+      <span class="ic"><img src="icons/bitten.webp" width="136" height="136" alt=""><img class="bites" src="icons/bitten-bites.webp" width="136" height="136" alt=""></span>
       <span class="t"><strong>Bitten</strong><span>Don’t bite</span></span>
       <b>Play</b>
     </a></li>
@@ -46,23 +46,23 @@
   </summary>
   <ul>
     <li><a class="wereldrijk" href="wereldrijk/">
-      <img src="icons/wereldrijk.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/wereldrijk.webp" width="80" height="80" alt="" loading="lazy"><img class="flag" src="icons/wereldrijk-flag.svg" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>Wereldrijk</strong><span>Don’t surrender</span></span>
     </a></li>
     <li><a class="beaststars" href="beaststars/">
-      <img src="icons/beaststars.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/beaststars.webp" width="80" height="80" alt="" loading="lazy"><img class="star" src="icons/beaststars-star.webp" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>Beast Stars</strong><span>Don’t fall</span></span>
     </a></li>
     <li><a class="fix-de-het" href="fix-de-het/">
-      <img src="icons/fix-de-het.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/fix-de-het.webp" width="80" height="80" alt="" loading="lazy"><img class="de" src="icons/fix-de-het-de.webp" width="80" height="80" alt="" loading="lazy"><img class="het" src="icons/fix-de-het-het.webp" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>Fix De Het</strong><span>Don’t mix</span></span>
     </a></li>
     <li><a class="gekketijd" href="gekketijd/">
-      <img src="icons/gekketijd.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/gekketijd.webp" width="80" height="80" alt="" loading="lazy"><img class="wheel" src="icons/gekketijd-wheel.webp" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>Gekke Tijd</strong><span>Don’t gamble</span></span>
     </a></li>
     <li><a class="click-a-clock" href="click-a-clock/">
-      <img src="icons/click-a-clock.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/click-a-clock.webp" width="80" height="80" alt="" loading="lazy"><img class="hand" src="icons/click-a-clock-hand.webp" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>Click-a-Clock</strong><span>Don’t stop</span></span>
     </a></li>
   </ul>
@@ -75,19 +75,35 @@
   </summary>
   <ul>
     <li><a class="hitmem" href="hitmem/">
-      <img src="icons/hitmem.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/hitmem.webp" width="80" height="80" alt="" loading="lazy"><img class="run" src="icons/hitmem-run.webp" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>Hitman Game</strong><span>Don’t run</span></span>
     </a></li>
     <li><a class="topklim" href="topklim/">
-      <img src="icons/topklim.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/topklim.webp" width="80" height="80" alt="" loading="lazy"><img class="slip" src="icons/topklim-slip.webp" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>Topklim</strong><span>Don’t slip</span></span>
     </a></li>
     <li><a class="midstars" href="midstars/">
-      <img src="icons/midstars.webp" width="80" height="80" alt="" loading="lazy">
+      <span class="ic"><img src="icons/midstars.webp" width="80" height="80" alt="" loading="lazy"><img class="granny" src="icons/midstars-granny.webp" width="80" height="80" alt="" loading="lazy"></span>
       <span class="t"><strong>MidStars</strong><span>Don’t camp</span></span>
     </a></li>
   </ul>
 </details>
 </main>
+<script>
+// Touch screens can't point, so there every icon plays its joke once, one at a time, when it comes into view.
+if (matchMedia('(hover:none) and (prefers-reduced-motion:no-preference)').matches) {
+  const queue = []; let busy = false;
+  const next = () => {
+    const a = queue.shift(); busy = !!a; if (!a) return;
+    const r = a.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { seen.observe(a); return next(); } // scrolled away: next time
+    a.classList.add('on'); setTimeout(() => { a.classList.remove('on'); setTimeout(next, 600); }, 2000);
+  };
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    seen.unobserve(e.target); queue.push(e.target); if (!busy) { busy = true; setTimeout(next, 800); }
+  }), { threshold: 1 });
+  document.querySelectorAll('li a').forEach(a => seen.observe(a));
+}
+</script>
 </body>
 </html>

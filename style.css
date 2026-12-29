@@ -17,7 +17,6 @@ body{margin:0;font:420 1.1875rem "Special Gothic",sans-serif;color:var(--best-in
 h1,h2,p,ul{margin:0;padding:0}
 ul{list-style:none}
 a{color:inherit;text-decoration:none}
-img{display:block;flex:none;border-radius:11%}
 :focus-visible{outline:3px solid currentColor;outline-offset:6px}
 
 /* Trim text boxes to the letters: top at cap height, bottom at baseline (font: ascent 1.005, descent .295, caps .71).
@@ -53,8 +52,14 @@ li a{display:flex;align-items:center;gap:var(--gap)}
 .t{flex:1;min-width:0}
 strong{font-weight:650;margin-left:-.045em}
 
+/* An icon is a picture with one loose part on top of it, both the full size of the icon. */
+.ic{position:relative;isolation:isolate;flex:none;width:var(--small);height:var(--small);border-radius:11%}
+.best .ic{width:var(--icon);height:var(--icon)}
+.ic img{display:block;width:100%;height:100%;border-radius:11%}
+.ic img+img{position:absolute;inset:0;border-radius:0}
+:is(.beaststars,.hitmem,.topklim,.midstars) .ic{overflow:hidden}
+
 /* Name and line are centered on the icon, level with the Play button. */
-.best img{width:var(--icon);height:var(--icon)}
 .best strong{font-size:3.5rem;letter-spacing:-.015em}
 .best .t span{font-size:1.375rem;margin-top:1.5rem}
 b{flex:none;padding:1.0625rem 2rem;border-radius:.375rem;background:var(--play);color:var(--play-ink);font-size:1.25rem;font-weight:650;box-shadow:0 .25rem var(--side);translate:0 -.125rem}
@@ -67,9 +72,8 @@ summary{display:grid;grid-template-columns:var(--left) 1fr 1.5rem;align-items:ce
 summary::-webkit-details-marker{display:none}
 summary .sub{grid-area:2/1}
 summary::after{content:"";width:1.5rem;height:1.5rem;background:linear-gradient(currentColor 0 0) center/100% .25rem no-repeat,linear-gradient(currentColor 0 0) center/.25rem 100% no-repeat}
-[open]>summary::after{background-size:100% .25rem,0 0}
+[open]>summary::after{background-size:100% .25rem,.25rem 0}
 details ul{display:grid;grid-template-columns:1fr 1fr;gap:2rem var(--gap);padding:0 0 3rem var(--left)}
-details img{width:var(--small);height:var(--small)}
 details strong{font-size:1.5rem}
 details .t span{font-size:1.125rem;margin-top:1rem}
 
@@ -100,36 +104,64 @@ i{font-style:normal;display:inline-block}
 .broken i{clip-path:polygon(-5% -10%,44% -10%,39% 34%,45% 55%,40% 110%,-5% 110%)}
 .broken i+i{position:absolute;left:0;transform-origin:42% 50%;transform:translate(.07em,.04em) rotate(4deg);clip-path:polygon(44% -10%,105% -10%,105% 110%,40% 110%,45% 55%,39% 34%)}
 
-/* Point at a game and its icon does what the line says you shouldn't. */
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  li a{position:relative}
-  a:hover img,a:focus-visible img{animation:.6s cubic-bezier(.3,.7,.3,1) forwards}
-  a:is(:hover,:focus-visible)::before{content:"";position:absolute;pointer-events:none}
+/* Resting places of the loose parts. */
+.shots{scale:1.3;clip-path:inset(0 100% 0 0)}
+.bites,.run{object-fit:cover;object-position:0 0}
+.flag,.wheel{z-index:-1}
+.flag{transform-origin:42% 100%}
+.star{transform-origin:12% 34%}
+.wheel{transform-origin:50.05% 58.96%}
+.hand{transform-origin:50.2% 48.92%;rotate:45deg}
+.run{translate:-75% 0;scale:-1 1;visibility:hidden}
+.slip{transform-origin:54% 78%;translate:-3% -65%;scale:0}
 
-  /* miss: three shots, all next to the target */
-  .roundhouse:is(:hover,:focus-visible)::before{width:.7rem;height:.7rem;border-radius:50%;left:calc(var(--icon) + .4rem);top:.5rem;background:var(--broken);box-shadow:-9.9rem 3.1rem var(--broken),-1.2rem 8.6rem var(--broken);animation:shots .45s steps(1) forwards}
-  /* guess: no idea */
-  .geoflatter:is(:hover,:focus-visible) img{animation-name:shrug}
-  /* bite */
-  .bitten:is(:hover,:focus-visible) img{animation:none;mask:radial-gradient(circle 1.15rem at 100% 12%,#0000 98%,#000) intersect,radial-gradient(circle 1.25rem at 88% 27%,#0000 98%,#000) intersect,radial-gradient(circle 1.1rem at 103% 40%,#0000 98%,#000)}
-  /* surrender: white flag */
-  .wereldrijk:is(:hover,:focus-visible)::before{left:3.4rem;top:-1.3rem;width:1.7rem;height:1.1rem;background:#fff;box-shadow:-.85rem 0 0 -.42rem #0000;border-radius:.1rem;animation:flag .35s cubic-bezier(.2,.9,.3,1.2)}
-  .wereldrijk:is(:hover,:focus-visible) .t::before{content:"";position:absolute;left:3.25rem;top:-1.35rem;width:.18rem;height:2.9rem;background:#fff}
-  .beaststars:is(:hover,:focus-visible) img{animation-name:fall;transform-origin:0 100%}
-  .fix-de-het:is(:hover,:focus-visible) img{animation-name:mix}
-  .gekketijd:is(:hover,:focus-visible) img{animation-name:spin;animation-duration:1.4s}
-  .click-a-clock:is(:hover,:focus-visible) img{animation:tick 1.2s steps(1)}
-  .hitmem:is(:hover,:focus-visible) img{animation-name:run}
-  .topklim:is(:hover,:focus-visible) img{animation-name:slip}
-  .midstars:is(:hover,:focus-visible) img{animation-name:camp}
+/* Point at a game and its icon does what the line says you shouldn't.
+   The transitions up here bring a part back, the ones in the block below send it off. */
+@media(prefers-reduced-motion:no-preference){
+  .shots{transition:clip-path .2s steps(3)}
+  .pin{transition:translate .4s ease-in-out,transform .4s cubic-bezier(.3,0,.5,1.9)}
+  .bites{transition:object-position .24s steps(3)}
+  .flag{transition:translate .25s ease-in,rotate .25s}
+  .star,.granny{transition:translate .4s cubic-bezier(.2,.8,.3,1),rotate .4s cubic-bezier(.2,.8,.3,1)}
+  .de,.het{transition:translate .35s ease-in-out,transform .35s linear(0,44 12%,75 25%,94 38%,100 50%,94 62%,75 75%,44 88%,1)}
+  .wheel{transition:rotate .9s cubic-bezier(.4,0,.2,1)}
+  .hand{animation:tick 60s steps(60) infinite;transition:transform .2s}
+  .run{transition:translate .9s linear,visibility 0s .9s;animation:legs .6s steps(8,jump-none) infinite}
+  .slip{transition:translate .45s ease-out,scale .45s ease-out}
+
+  li a:is(:hover,:focus-visible,.on){
+    /* miss: three shots, all of them wide */
+    .shots{clip-path:inset(0);transition:clip-path .5s steps(3,start)}
+    /* guess: here? no, there */
+    .pin{translate:-22.5% 0;transform:translateY(14%);transition:translate .95s linear(0,.45 38%,.45 50%,1 88%,1),transform .95s linear(0,-0.67 5%,-1.1 11%,-1.28 16%,-1.21 22%,-0.9 27%,-0.35 33%,0.45 38%,0.45 50%,-0.06 55%,-0.37 61%,-0.49 66%,-0.41 72%,-0.14 77%,0.33 83%,1 88%,1)}
+    /* bite: three of them */
+    .bites{object-position:100% 0;transition:object-position .6s steps(3,start)}
+    /* surrender: the white flag goes up and waves */
+    .flag{translate:0 -42%;rotate:9deg;transition:translate .3s cubic-bezier(.2,.8,.3,1),rotate 1.3s linear(0,0 15%,1.3 32%,-.7 52%,1.25 72%,.8 88%,1)}
+    /* fall: one point lets go, then the rest */
+    .star{translate:0 125%;rotate:32deg;transition:translate .5s .5s cubic-bezier(.5,0,.9,.6),rotate 1s linear(0,.62 16%,.34 27%,.52 37%,.45 46%,.48 52%,1)}
+    /* mix: De and Het trade places, one over the other */
+    .de{translate:24.2% 0;transform:translateY(-.055%)}
+    .het{translate:-19.15% 0;transform:translateY(.055%)}
+    .de,.het{transition:translate .45s ease-in-out,transform .45s linear(0,44 12%,75 25%,94 38%,100 50%,94 62%,75 75%,44 88%,1)}
+    /* gamble: two turns, and it lands on 1 */
+    .wheel{rotate:753.75deg;transition:rotate 2.6s cubic-bezier(.13,.65,.15,1)}
+    /* stop: the hand that always ticks tries twice more, then gives up */
+    .hand{animation-play-state:paused;transform:rotate(-2deg);transition:transform 1.8s linear(0,0 18%,-2.2 21%,1.3 27%,1 31%,1 58%,-1.6 61%,1.4 68%,1)}
+    /* run: off to the right, and back when you let go */
+    .run{translate:75% 0;scale:1 1;visibility:visible;transition:translate 1.2s linear}
+    /* slip: all the way down from the top */
+    .slip{translate:0 0;scale:1;transition:translate 1.1s linear(0,0.01 13%,0.04 20%,0.07 26%,0.12 32%,0.19 39%,0.27 46%,0.38 52%,0.5 58%,0.65 65%,0.81 72%,1 78%,0.95 84%,1 90%,0.98 95%,1),scale 1.1s linear(0,0.01 13%,0.04 20%,0.07 26%,0.12 32%,0.19 39%,0.27 46%,0.38 52%,0.5 58%,0.65 65%,0.81 72%,1 78%,0.95 84%,1 90%,0.98 95%,1)}
+    /* camp: duck, peek, duck */
+    .granny{translate:0 60%;transition:translate 1.9s linear(0,1.05 11%,1 16%,1 48%,.68 56%,.68 74%,1.04 82%,1 87%,1)}
+  }
+
+  /* Sections slide open where the browser can. */
+  details{interpolate-size:allow-keywords}
+  details::details-content{height:0;overflow:clip;margin-top:-2rem;padding-top:2rem;transition:height .35s cubic-bezier(.3,0,.1,1),content-visibility .35s allow-discrete}
+  [open]::details-content{height:auto}
+  summary{position:relative;z-index:1}
+  summary::after{transition:background-size .25s}
 }
-@keyframes shots{0%{clip-path:inset(-1rem)}33%{clip-path:inset(-1rem -1rem -5rem -12rem)}66%,to{clip-path:inset(-12rem)}}
-@keyframes shrug{25%{transform:rotate(-7deg)}65%{transform:rotate(7deg)}to{transform:none}}
-@keyframes flag{from{transform:translateY(1.5rem)}}
-@keyframes fall{35%{transform:rotate(-14deg)}to{transform:translate(-.2rem,.9rem) rotate(-24deg)}}
-@keyframes mix{to{transform:scaleX(-1)}}
-@keyframes spin{to{transform:rotate(720deg)}}
-@keyframes tick{0%{transform:rotate(6deg)}16%{transform:rotate(12deg)}32%{transform:rotate(18deg)}48%{transform:rotate(24deg)}64%{transform:rotate(30deg)}80%{transform:rotate(36deg)}}
-@keyframes run{30%{transform:translateX(-.5rem) skewX(6deg)}to{transform:translateX(.9rem) skewX(-9deg)}}
-@keyframes slip{30%{transform:rotate(9deg)}to{transform:translate(.35rem,.8rem) rotate(13deg)}}
-@keyframes camp{to{clip-path:inset(0 0 48% 0 round .5rem);transform:translateY(48%)}}
+@keyframes tick{to{rotate:405deg}}
+@keyframes legs{to{object-position:100% 0}}
