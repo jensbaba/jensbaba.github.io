@@ -48,17 +48,14 @@ summary h2{--cap:3rem}
 summary .sub{font-size:1.0625rem}
 
 .best ul{grid-area:1/2/span 2;display:grid;align-content:start;gap:var(--row)}
-li a{display:flex;gap:var(--gap)}
+li a{display:flex;align-items:center;gap:var(--gap)}
 .t{flex:1;min-width:0}
 strong{font-weight:650;margin-left:-.045em}
-.t span:not(.p){--lh:1.4;line-height:1.4;text-wrap:pretty}
 
-/* Best rows: name starts at the top of the icon, player count ends at the bottom. */
-.best li a{align-items:center}
+/* Name and line are centered on the icon, level with the Play button. */
 .best img{width:var(--icon);height:var(--icon)}
-.best .t{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
-.best strong{font-size:3rem;letter-spacing:-.01em}
-.best .p{font-weight:650}
+.best strong{font-size:3.5rem;letter-spacing:-.015em}
+.best .t span{font-size:1.375rem;margin-top:1.5rem}
 b{flex:none;padding:1.0625rem 2rem;border-radius:.375rem;background:var(--play);color:var(--play-ink);font-size:1.25rem;font-weight:650}
 .best a:hover b{background:var(--best-ink)}
 a:hover strong{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.14em}
@@ -72,8 +69,7 @@ summary::after{content:"";width:1.5rem;height:1.5rem;background:linear-gradient(
 details ul{display:grid;grid-template-columns:1fr 1fr;gap:2rem var(--gap);padding:0 0 3rem var(--left)}
 details img{width:var(--small);height:var(--small)}
 details strong{font-size:1.5rem}
-details .t span{font-size:1.0625rem;margin-top:1.125rem}
-details .t span:not(.p){text-wrap:balance}
+details .t span{font-size:1.125rem;margin-top:1rem}
 
 @media(max-width:1080px){
   .best{display:block}
@@ -87,12 +83,10 @@ details .t span:not(.p){text-wrap:balance}
   body{font-size:1rem}
   header{padding-top:1.5rem}
   .best .sub{font-size:1.25rem}
-  .best li a{align-items:flex-start}
-  .best .t{gap:.875rem}
-  .best strong{font-size:1.75rem}
+  .best strong{font-size:1.875rem}
+  .best .t span{font-size:1.0625rem;margin-top:1rem}
   b,.n{display:none}
   summary{grid-template-columns:1fr 1.5rem}
   summary h2{--cap:2.5rem}
   details ul{grid-template-columns:1fr;gap:1.5rem}
-  details .t span{margin-top:.875rem}
 }
