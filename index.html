@@ -4,35 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>jensbaba</title>
-<meta name="description" content="Browser games by jensbaba.">
-<meta name="theme-color" content="#141315">
+<meta name="description" content="Browser games by jensbaba, sorted into best, bad and broken.">
+<meta name="theme-color" content="#e6eef9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230e0d0f' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23b055c4' d='M9 5l18 11L9 27z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1>jensbaba</h1>
-  <p>Games I made. They all run in your browser.</p>
-</header>
-<main>
-<!-- New game: put its files in a folder, add icons/<folder>.webp (192x192) and a line here. -->
-<ul>
-  <li><a href="gekketijd/"><img src="icons/gekketijd.webp" width="72" height="72" alt=""><span><strong>Gekke Tijd</strong>Spin the wheel with up to 8 players</span></a></li>
-  <li><a href="beaststars/"><img src="icons/beaststars.webp" width="72" height="72" alt=""><span><strong>Beast Stars</strong>Last one on the train wins</span></a></li>
-  <li><a href="fix-de-het/"><img src="icons/fix-de-het.webp" width="72" height="72" alt=""><span><strong>Fix De Het</strong>Practise de and het</span></a></li>
-  <li><a href="bitten/"><img src="icons/bitten.webp" width="72" height="72" alt=""><span><strong>Bitten</strong>You are an apple, shoot the snakes</span></a></li>
-  <li><a href="wereldrijk/"><img src="icons/wereldrijk.webp" width="72" height="72" alt=""><span><strong>Wereldrijk</strong>Pick a country, conquer the rest</span></a></li>
-  <li><a href="geoflatter/"><img src="icons/geoflatter.webp" width="72" height="72" alt=""><span><strong>Geoflatter</strong>Geography quiz for 2 to 6 players</span></a></li>
-  <li><a href="midstars/"><img src="icons/midstars.webp" width="72" height="72" alt=""><span><strong>MidStars</strong>3D arena shooter</span></a></li>
-  <li><a href="topklim/"><img src="icons/topklim.webp" width="72" height="72" alt=""><span><strong>Topklim</strong>First to the top of the mountain</span></a></li>
-  <li><a href="click-a-clock/"><img src="icons/click-a-clock.webp" width="72" height="72" alt=""><span><strong>Click-a-Clock</strong>Click the clock, earn ticks</span></a></li>
-  <li><a href="hitmem/"><img src="icons/hitmem.webp" width="72" height="72" alt=""><span><strong>Hitman Game</strong>Walk and drive around Times Square</span></a></li>
-  <li><a href="roundhouse/"><img src="icons/roundhouse.webp" width="72" height="72" alt=""><span><strong>Roundhouse</strong>First-person shooter, up to 4 players</span></a></li>
-</ul>
-</main>
-<footer>
-  <p>Not out yet: Reetins</p>
   <a href="https://github.com/jensbaba">GitHub</a>
-</footer>
+</header>
+<!-- New game: put its files in a folder, add icons/<folder>.webp and copy a line below. -->
+<main>
+<section class="best">
+  <h2>Best</h2>
+  <p class="sub">Must play</p>
+  <ul>
+    <li><a href="roundhouse/">
+      <img src="icons/roundhouse.webp" width="148" height="148" alt="">
+      <span class="t"><strong>Roundhouse</strong><span>Shooter in an old train yard, a beach house, an army base and a cinema. Against bots or friends.</span><span class="p">1 to 4 players</span></span>
+      <b>Play</b>
+    </a></li>
+    <li><a href="geoflatter/">
+      <img src="icons/geoflatter.webp" width="148" height="148" alt="">
+      <span class="t"><strong>Geoflatter</strong><span>Geography quiz on a world map. Find cities, guess silhouettes, sabotage your friends.</span><span class="p">1 to 6 players</span></span>
+      <b>Play</b>
+    </a></li>
+    <li><a href="bitten/">
+      <img src="icons/bitten.webp" width="148" height="148" alt="">
+      <span class="t"><strong>Bitten</strong><span>You are an apple. Snakes want to eat you. Shoot seeds at them until you die.</span><span class="p">1 to 4 players</span></span>
+      <b>Play</b>
+    </a></li>
+  </ul>
+</section>
+<details class="bad">
+  <summary>
+    <h2>Bad</h2>
+    <p class="sub">Must avoid</p>
+    <span class="n">5 games</span>
+  </summary>
+  <ul>
+    <li><a href="wereldrijk/">
+      <img src="icons/wereldrijk.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>Wereldrijk</strong><span>Pick a country and conquer the other 195.</span></span>
+    </a></li>
+    <li><a href="beaststars/">
+      <img src="icons/beaststars.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>Beast Stars</strong><span>Fight on moving trains. Last one on wins.</span></span>
+    </a></li>
+    <li><a href="fix-de-het/">
+      <img src="icons/fix-de-het.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>Fix De Het</strong><span>Is it de or het? Learn it the hard way.</span></span>
+    </a></li>
+    <li><a href="gekketijd/">
+      <img src="icons/gekketijd.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>Gekke Tijd</strong><span>Money wheel for up to 8 players. Fake money.</span></span>
+    </a></li>
+    <li><a href="click-a-clock/">
+      <img src="icons/click-a-clock.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>Click-a-Clock</strong><span>Click a clock. Buy things that click it for you.</span></span>
+    </a></li>
+  </ul>
+</details>
+<details class="broken">
+  <summary>
+    <h2>Broken</h2>
+    <p class="sub">Must update</p>
+    <span class="n">3 games</span>
+  </summary>
+  <ul>
+    <li><a href="hitmem/">
+      <img src="icons/hitmem.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>Hitman Game</strong><span>Walk, drive and shoot around Times Square.</span></span>
+    </a></li>
+    <li><a href="topklim/">
+      <img src="icons/topklim.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>Topklim</strong><span>Race to the top of a mountain.</span></span>
+    </a></li>
+    <li><a href="midstars/">
+      <img src="icons/midstars.webp" width="88" height="88" alt="" loading="lazy">
+      <span class="t"><strong>MidStars</strong><span>Arena shooter against bots.</span></span>
+    </a></li>
+  </ul>
+</details>
+</main>
 </body>
 </html>
