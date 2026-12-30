@@ -9,7 +9,7 @@
   --gap:1.5rem; --row:2.5rem; --icon:8.5rem; --small:5rem; --left:24rem;
   --page:max(1.5rem,calc((100vw - 75rem)/2));
 }
-@media(min-width:1081px){html{font-size:clamp(14.4px,min(100vw/90,100svh/56.5),24px)}}
+@media(min-width:1081px){html{font-size:clamp(13px,min(100vw/90,100svh/67.5),24px)}}
 
 *{box-sizing:border-box}
 html{background:var(--broken)}
